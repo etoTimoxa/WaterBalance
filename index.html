@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0c4a6e">
+  <meta name="description" content="Водный баланс — простой трекер воды без регистрации">
+  <title>Водный баланс</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Водный баланс</h1>
+      <p class="subtitle">Пейте воду регулярно — тело скажет спасибо</p>
+    </header>
+
+    <main class="main">
+      <section class="glass-section" aria-label="Прогресс за сегодня">
+        <div class="glass-wrapper">
+          <svg class="glass" viewBox="0 0 200 280" aria-hidden="true">
+            <defs>
+              <clipPath id="glass-clip">
+                <path d="M 55 20 L 145 20 Q 155 20 153 35 L 135 250 Q 133 268 100 268 Q 67 268 65 250 L 47 35 Q 45 20 55 20 Z"/>
+              </clipPath>
+              <linearGradient id="water-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="45%" stop-color="#0ea5e9"/>
+                <stop offset="100%" stop-color="#0369a1"/>
+              </linearGradient>
+              <linearGradient id="glass-shine" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.35)"/>
+                <stop offset="35%" stop-color="rgba(255,255,255,0.05)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0.15)"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Glass outline -->
+            <path class="glass-outline"
+              d="M 55 20 L 145 20 Q 155 20 153 35 L 135 250 Q 133 268 100 268 Q 67 268 65 250 L 47 35 Q 45 20 55 20 Z"
+              fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>
+
+            <!-- Water fill -->
+            <g clip-path="url(#glass-clip)">
+              <rect class="water-fill" x="0" y="280" width="200" height="280" fill="url(#water-gradient)"/>
+              <path class="water-wave water-wave-1" fill="url(#water-gradient)" opacity="0.85"/>
+              <path class="water-wave water-wave-2" fill="url(#water-gradient)" opacity="0.6"/>
+            </g>
+
+            <!-- Glass shine overlay -->
+            <path
+              d="M 55 20 L 145 20 Q 155 20 153 35 L 135 250 Q 133 268 100 268 Q 67 268 65 250 L 47 35 Q 45 20 55 20 Z"
+              fill="url(#glass-shine)" opacity="0.4" pointer-events="none"/>
+
+            <!-- Rim highlight -->
+            <ellipse cx="100" cy="22" rx="45" ry="6" fill="rgba(255,255,255,0.25)"/>
+          </svg>
+
+          <div class="pour-overlay" aria-hidden="true">
+            <div class="pour-stream"></div>
+            <div class="pour-splash"></div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-row">
+            <span class="stat-value" id="current-ml">0</span>
+            <span class="stat-separator">/</span>
+            <span class="stat-value stat-target" id="target-ml">2000</span>
+            <span class="stat-unit">мл</span>
+          </div>
+          <div class="progress-text" id="progress-text">0% от нормы</div>
+        </div>
+      </section>
+
+      <section class="settings" aria-label="Настройки">
+        <div class="setting-group">
+          <label for="weight">Ваш вес</label>
+          <div class="input-row">
+            <input type="number" id="weight" min="30" max="200" step="1" value="70" inputmode="numeric">
+            <span class="input-suffix">кг</span>
+          </div>
+          <p class="hint" id="norm-hint">Норма: ~2450 мл в день (35 мл на кг)</p>
+        </div>
+
+        <div class="setting-group">
+          <span class="label">Размер стакана</span>
+          <div class="glass-size-toggle" role="radiogroup" aria-label="Размер стакана">
+            <button type="button" class="size-btn" data-ml="200" role="radio" aria-checked="false">200 мл</button>
+            <button type="button" class="size-btn active" data-ml="250" role="radio" aria-checked="true">250 мл</button>
+            <button type="button" class="size-btn" data-ml="300" role="radio" aria-checked="false">300 мл</button>
+          </div>
+        </div>
+      </section>
+
+      <button type="button" class="drink-btn" id="drink-btn">
+        <span class="drink-btn-icon" aria-hidden="true">💧</span>
+        <span class="drink-btn-text">Выпил стакан</span>
+        <span class="drink-btn-amount" id="drink-amount">+250 мл</span>
+      </button>
+
+      <p class="reset-note">Счётчик сбрасывается автоматически в полночь</p>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
